@@ -1,28 +1,14 @@
-from math import factorial
-import numpy as np
-import matplotlib.pyplot as plt
+from numpy.random import seed, randint
 
-def taylor_sin(x, highest_terms):
-    y_approx = np.zeros_like(x)
-    for i in range(highest_terms + 1):
-        if i % 2 == 1:
-            sign = (-1) ** ((i - 1) // 2)
-            coeff = 1 / factorial(i)
-            y_approx += sign * coeff * (x ** i)
-    return y_approx
+seed(0)
 
-x = np.linspace(-3*np.pi, 3*np.pi, 100)
-y_true = np.sin(x)
-y_approx = taylor_sin(x, 10)
+tensor = randint(0, 3, (2, 2, 3))
+print(f"{tensor = !s}\n")
 
-fig, ax = plt.subplots(figsize=(10, 5))
+print(f"{type(tensor.nonzero()) = }")
+print(f"{len(tensor.nonzero()) = }")
 
-ax.plot(x, y_true, color='k', lw=3, label='$sin(x)$')
-ax.plot(x, y_approx, color='r', lw=1, label='$Taylor approx.$')
-ax.set_ylim(-2, 2)
-ax.legend(fontsize=20)
-ax.axhline(y=0, color='gray')
-ax.axvline(x=0, color='gray')
-ax.tick_params(labelsize=20)
-fig.tight_layout()
-plt.show()
+print(f"nonzero:\n{tensor.nonzero()}\n")
+print(f"{tensor.nonzero()[0] = !s}")
+print(f"{tensor.nonzero()[1] = !s}")
+print(f"{tensor.nonzero()[2] = !s}")
