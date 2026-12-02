@@ -1,0 +1,10 @@
+from numpy.random import seed, randint
+seed(2)
+
+x = randint(0, 100, (5,4))
+y = randint(0, 10, (5,))
+print(f"{x = !s}")
+print(f"{y = !s}\n")
+
+print(y > 5)
+print(f"{x[y > 5] = !s}\n")
