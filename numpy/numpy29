@@ -1,0 +1,16 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+img = plt.imread("animals_gray.jpg")
+print(f"{type(img)} = ")
+print(f"img.ndim = {img.ndim}")
+print(f"img.shape = {img.shape}")
+print(f"img.dtype = {img.dtype}")
+print(f"{img.max() = } / {img.min() = }")
+
+print(img[:10, :10])
+print(img[-10:, :10])
+
+fig, ax = plt.subplots(figsize = (8, 8))
+ax.imshow(img, cmap = "gray")
+plt.show()
