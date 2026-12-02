@@ -1,0 +1,29 @@
+import numpy as np
+from numpy.random import normal
+import matplotlib.pyplot as plt
+
+n_samples = 1000
+x = np.linspace(0, 4 * np.pi, n_samples)
+y = np.sin(x) + 0.2 * normal(size = (n_samples,))
+
+window_size = 51
+n_windows = len(x) - window_size + 1
+
+avgpool1d = np.empty(shape = (n_windows))
+for window_idx in range(n_windows):
+    s_idx = window_idx
+    window = y[s_idx : s_idx + window_size]
+    pool = window.mean()
+    
+    avgpool1d[window_idx] = pool
+
+fig, ax = plt.subplots(figsize = (10, 5), dpi = 200)
+ax.plot(x, y, label = '$y = sin(x)$', alpha = 0.5)
+
+x1_start_idx = int((window_size - 1) / 2)
+x1 = x[x1_start_idx : x1_start_idx + n_windows]
+ax.plot(x1, avgpool1d, label = f'MAF-{window_size}')
+ax.legend(fontsize = 15)
+ax.tick_params(labelsize = 20)
+
+plt.show()
