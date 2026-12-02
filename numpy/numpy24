@@ -1,0 +1,11 @@
+from numpy.random import seed, randint
+seed(2)
+x = randint(0, 100, (5,4))
+y = randint(0, 10, (5,))
+print(f"{x = !s}\n")
+print(f"{y = !s}\n")
+
+x_above5 = x[y > 5]
+x_below5 = x[y <= 5]
+print(f"{x_above5 = !s}\n")
+print(f"{x_below5 = !s}\n")
