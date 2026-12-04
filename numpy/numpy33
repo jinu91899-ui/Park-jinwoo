@@ -1,0 +1,44 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+def sobel_filtering(img, filter_type):
+    if filter_type == 'Gx1':
+        filter_ = [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]
+    elif filter_type == 'Gx2':
+        filter_ = [[1, 0, -1], [2, 0, -2], [1, 0, -1]]
+    elif filter_type == 'Gy1':
+        filter_ = [[1, 2, 1], [0, 0, 0], [-1, -2, -1]]
+    elif filter_type == 'Gy2':
+        filter_ = [[-1, -2, -1], [0, 0, 0], [1, 2, 1]]
+    filter_ = np.array(filter_)
+
+    H, W = img.shape
+    F = filter_.shape[0]
+    H_, W_ = H - F + 1, W - F + 1
+
+    img_filtered = np.empty(shape = (H_, W_))
+    for row_idx in range(H_):
+        for col_idx in range(W_):
+            window = img[row_idx:row_idx + F,
+                         col_idx:col_idx + F]
+            filterd_val = (window * filter_).sum()
+            img_filtered[row_idx, col_idx] = filterd_val
+    return img_filtered
+
+img = plt.imread("houses_gray.jpg")
+img = img[700:, :600]
+
+img_filtered_Gx = sobel_filtering(img, 'Gx1')
+img_filtered_Gy = sobel_filtering(img, 'Gy1')
+
+img_edge = np.sqrt((img_filtered_Gx ** 2 + img_filtered_Gy ** 2))
+
+fig, axes = plt.subplots(1, 2, figsize = (15, 10), dpi = 200)
+axes[0].imshow(img, cmap = 'gray')
+axes[1].imshow(img_edge, cmap = 'gray')
+
+for ax in axes.flat: ax.axis('off')
+fig.tight_layout()
+plt.show()
+
+  
