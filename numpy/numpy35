@@ -1,0 +1,19 @@
+import numpy as np
+
+n_data = 10
+win_size = 3
+n_windows = n_data - win_size + 1
+
+data = np.random.default_rng(0).integers(
+    0, 10, n_data
+)
+print(f"data: {data.shape}\n{data}\n")
+
+win_indices = np.arange(win_size).reshape(1, -1) + \
+np.arange(n_windows).reshape(-1, 1)
+
+windows = data[win_indices]
+maf_values = windows.mean(axis = 1).round(3)
+print(maf_values)
+
+
