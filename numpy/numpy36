@@ -1,0 +1,26 @@
+import numpy as np
+
+img = np.random.default_rng(0).integers(
+    0, 10, (4,5)
+)
+filger = np.array([[-1, 0, 1],
+                  [-2, 0, 2],
+                  [-1, 0, 1]
+])
+print(f"img: {img.shape}\n{img}\n")
+
+H, W = img.shape
+Hf, Wf = filger.shape
+H_, W_ = H - Hf + 1, W - Wf + 1
+
+x_template = np.arange(Hf).reshape(1, -1) + np.arange(H_).reshape(-1, 1)
+x_template = np.repeat(x_template, repeats=Wf, axis = 1)
+x_template = np.repeat(x_template, repeats=W_, axis = 0)
+
+y_template = np.arange(Wf).reshape(1, -1) + np.arange(W_).reshape(-1, 1)
+y_template = np.tile(y_template, reps = [H_,Hf])
+
+windows = img[x_template, y_template]
+img_filtered = windows @ filger.reshape(-1, 1)
+img_filtered = img_filtered.reshape(H_, W_)
+print(img_filtered)
